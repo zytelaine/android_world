@@ -23,3 +23,12 @@ poetry.lock
 
 # PyCharm
 .idea
+# secrets / keys
+*.json
+# videos / recordings
+*.mp4
+# apks / binaries
+*.apk
+# python
+__pycache__/
+*.pyc

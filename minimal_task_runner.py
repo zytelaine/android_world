@@ -32,7 +32,10 @@ from android_world.agents import infer
 from android_world.agents import t3a
 from android_world.env import env_launcher
 from android_world.task_evals import task_eval
-
+#from android_world.agents.openai_agent import OpenAIAgent
+from android_world.agents.claude_agent import ClaudeAgent
+#from android_world.agents.gemini_agent import GeminiAgent
+#from android_world.agents.random_agent import RandomAgent
 logging.set_verbosity(logging.WARNING)
 
 os.environ['GRPC_VERBOSITY'] = 'ERROR'  # Only show errors
@@ -104,11 +107,15 @@ def _main() -> None:
   params = task_type.generate_random_params()
   task = task_type(params)
   task.initialize_task(env)
-  agent = t3a.T3A(env, infer.Gpt4Wrapper('gpt-4-turbo-2024-04-09'))
+  #agent = t3a.T3A(env, infer.Gpt4Wrapper('gpt-4-turbo-2024-04-09'))
+  #agent = RandomAgent(env)
+  #agent = GeminiAgent(env)
+  #agent = OpenAIAgent(env)
+  agent = ClaudeAgent(env)
 
   print('Goal: ' + str(task.goal))
   is_done = False
-  for _ in range(int(task.complexity * 10)):
+  for _ in range(25):
     response = agent.step(task.goal)
     if response.done:
       is_done = True
